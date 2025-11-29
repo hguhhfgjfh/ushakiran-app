@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usha Kiran - Empowering Rural Women</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen active">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Usha Kiran</h1>
+            </div>
+            <p>Empowering Rural Women Entrepreneurs</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen">
+        <div class="container">
+            <div class="welcome-hero">
+                <i class="fas fa-hands-helping"></i>
+                <h1>Your Voice, Your Price</h1>
+                <p>Get fair market value for your products with AI-powered pricing</p>
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn active">हिंदी</button>
+                <button class="lang-btn">English</button>
+                <button class="lang-btn">मराठी</button>
+            </div>
+            <button class="cta-btn" onclick="showScreen('loginScreen')">
+                Get Started <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="container">
+            <div class="back-btn" onclick="showScreen('welcomeScreen')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <div class="login-header">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to continue</p>
+            </div>
+            
+            <div class="login-options">
+                <button class="login-option">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Phone Number</span>
+                </button>
+                <button class="login-option">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>Biometric Login</span>
+                </button>
+                <button class="login-option" onclick="showScreen('voiceLoginScreen')">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice Login</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Login Screen -->
+    <div id="voiceLoginScreen" class="screen">
+        <div class="container">
+            <div class="back-btn" onclick="showScreen('loginScreen')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            
+            <div class="voice-header">
+                <h2>Voice Login</h2>
+                <p>Say "Login Usha Kiran" in your language</p>
+            </div>
+            
+            <div class="voice-visualizer">
+                <div class="voice-waves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+                <div class="voice-icon">
+                    <i class="fas fa-microphone"></i>
+                </div>
+            </div>
+            
+            <button class="voice-btn" onclick="simulateVoiceLogin()">
+                <i class="fas fa-microphone"></i>
+                Tap & Hold to Speak
+            </button>
+            
+            <div class="voice-status">
+                <p>Listening...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="screen">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <h3>Sunita Devi</h3>
+                        <p>Artisan & Farmer</p>
+                    </div>
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                </div>
+            </div>
+            
+            <div class="balance-card">
+                <div class="balance-info">
+                    <p>Available Balance</p>
+                    <h2>₹12,450</h2>
+                </div>
+                <div class="balance-actions">
+                    <button class="action-btn">
+                        <i class="fas fa-rupee-sign"></i>
+                        <span>Withdraw</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-grid">
+                    <button class="action-card" onclick="showScreen('sellScreen')">
+                        <i class="fas fa-tag"></i>
+                        <span>Sell Product</span>
+                    </button>
+                    <button class="action-card">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Market Prices</span>
+                    </button>
+                    <button class="action-card">
+                        <i class="fas fa-store"></i>
+                        <span>My Store</span>
+                    </button>
+                    <button class="action-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Learn</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-details">
+                            <p>Turmeric sold</p>
+                            <small>2 hours ago</small>
+                        </div>
+                        <div class="activity-amount">
+                            +₹2,500
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="activity-details">
+                            <p>Handicraft order</p>
+                            <small>Yesterday</small>
+                        </div>
+                        <div class="activity-amount">
+                            +₹1,200
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showScreen('dashboardScreen')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('marketScreen')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Market</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('sellScreen')">
+                <i class="fas fa-plus-circle"></i>
+                <span>Sell</span>
+            </button>
+            <button class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </button>
+            <button class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sell Product Screen -->
+    <div id="sellScreen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <div class="back-btn" onclick="showScreen('dashboardScreen')">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <h2>Sell Product</h2>
+                <div class="header-actions">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+            
+            <div class="sell-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <span>Describe</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <span>Price</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Sell</span>
+                </div>
+            </div>
+            
+            <div class="product-input">
+                <div class="input-header">
+                    <h3>What are you selling?</h3>
+                    <p>Describe your product in your own words</p>
+                </div>
+                
+                <div class="voice-input-container">
+                    <div class="voice-waves animated">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                    <button class="voice-input-btn" onclick="startProductDescription()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+                
+                <div class="transcript-container">
+                    <div class="transcript">
+                        <p id="productTranscript">"मेरे पास पांच किलो ऑर्गेनिक हल्दी है, ताजा कटी हुई..."</p>
+                    </div>
+                    <button class="retry-btn" onclick="retryDescription()">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="product-preview">
+                    <div class="product-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="product-details">
+                        <h4>Organic Turmeric</h4>
+                        <p>Freshly harvested, 5 kg available</p>
+                        <div class="product-tags">
+                            <span class="tag">Agriculture</span>
+                            <span class="tag">Spices</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="cta-btn full-width" onclick="showScreen('priceScreen')">
+                Get Price Suggestion <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Price Suggestion Screen -->
+    <div id="priceScreen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <div class="back-btn" onclick="showScreen('sellScreen')">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <h2>Fair Price Range</h2>
+            </div>
+            
+            <div class="price-card premium">
+                <div class="price-badge">
+                    <i class="fas fa-crown"></i>
+                    Best Match
+                </div>
+                <div class="product-info">
+                    <h3>Organic Turmeric</h3>
+                    <p>High quality, freshly harvested</p>
+                </div>
+                <div class="price-range">
+                    <div class="market-price">
+                        <span>Local Market Price</span>
+                        <span class="price old">₹300-350/kg</span>
+                    </div>
+                    <div class="ai-price">
+                        <span>Usha Kiran Fair Price</span>
+                        <span class="price new">₹450-550/kg</span>
+                    </div>
+                </div>
+                <div class="price-benefits">
+                    <div class="benefit">
+                        <i class="fas fa-bolt"></i>
+                        <span>Instant Payment</span>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Quality Certified</span>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Pickup</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buyer-recommendations">
+                <h3>Recommended Buyers</h3>
+                <div class="buyer-list">
+                    <div class="buyer-card" onclick="selectBuyer(this)">
+                        <div class="buyer-info">
+                            <div class="buyer-avatar">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div>
+                                <h4>Organic Foods India</h4>
+                                <p>⭐ 4.8 • 2.4k reviews</p>
+                            </div>
+                        </div>
+                        <div class="buyer-offer">
+                            <span class="offer-price">₹520/kg</span>
+                            <small>Immediate purchase</small>
+                        </div>
+                    </div>
+                    
+                    <div class="buyer-card" onclick="selectBuyer(this)">
+                        <div class="buyer-info">
+                            <div class="buyer-avatar">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div>
+                                <h4>Spice Export Co.</h4>
+                                <p>⭐ 4.6 • 1.8k reviews</p>
+                            </div>
+                        </div>
+                        <div class="buyer-offer">
+                            <span class="offer-price">₹480/kg</span>
+                            <small>Bulk order discount</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="cta-btn full-width" onclick="showScreen('paymentScreen')">
+                Sell to Organic Foods India <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Payment Screen -->
+    <div id="paymentScreen" class="screen">
+        <div class="container">
+            <div class="payment-success">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Sale Confirmed!</h2>
+                <p class="success-message">Your product has been sold successfully</p>
+                
+                <div class="payment-details">
+                    <div class="payment-item">
+                        <span>Product</span>
+                        <span>Organic Turmeric (5 kg)</span>
+                    </div>
+                    <div class="payment-item">
+                        <span>Buyer</span>
+                        <span>Organic Foods India</span>
+                    </div>
+                    <div class="payment-item">
+                        <span>Price</span>
+                        <span>₹520/kg</span>
+                    </div>
+                    <div class="payment-item total">
+                        <span>Total Amount</span>
+                        <span>₹2,600</span>
+                    </div>
+                </div>
+                
+                <div class="instant-payment">
+                    <div class="payment-status">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Instant Payment Sent</h4>
+                            <p>₹1,820 (70%) transferred to your account</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h3>Next Steps</h3>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div>
+                            <h4>Product Pickup</h4>
+                            <p>Scheduled for tomorrow, 10 AM</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div>
+                            <h4>Balance Payment</h4>
+                            <p>₹780 will be paid after quality check</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-outline" onclick="showScreen('dashboardScreen')">
+                    Back to Home
+                </button>
+                <button class="cta-btn" onclick="showScreen('sellScreen')">
+                    Sell Another Product
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Screen -->
+    <div id="marketScreen" class="screen">
+        <div class="container">
+            <div class="screen-header">
+                <div class="back-btn" onclick="showScreen('dashboardScreen')">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <h2>Marketplace</h2>
+                <div class="header-actions">
+                    <i class="fas fa-filter"></i>
+                </div>
+            </div>
+            
+            <div class="market-stats">
+                <div class="stat-card">
+                    <h3>₹12.5L</h3>
+                    <p>Total Sales</p>
+                </div>
+                <div class="stat-card">
+                    <h3>2,458</h3>
+                    <p>Women Sellers</p>
+                </div>
+            </div>
+            
+            <div class="trending-products">
+                <h3>Trending Products</h3>
+                <div class="product-grid">
+                    <div class="market-product">
+                        <div class="product-img">
+                            <i class="fas fa-mortar-pestle"></i>
+                        </div>
+                        <div class="product-meta">
+                            <h4>Turmeric</h4>
+                            <p>₹450-550/kg</p>
+                            <span class="demand high">High Demand</span>
+                        </div>
+                    </div>
+                    <div class="market-product">
+                        <div class="product-img">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="product-meta">
+                            <h4>Handloom</h4>
+                            <p>₹800-1200/piece</p>
+                            <span class="demand medium">Medium Demand</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('dashboardScreen')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item active" onclick="showScreen('marketScreen')">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Market</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('sellScreen')">
+                <i class="fas fa-plus-circle"></i>
+                <span>Sell</span>
+            </button>
+            <button class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </button>
+            <button class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
